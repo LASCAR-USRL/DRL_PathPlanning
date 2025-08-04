@@ -1,0 +1,68 @@
+{
+    "visualization": {
+        "visualization": true,
+        "draw_agent": true,
+        "draw_target": true,
+        "draw_trajectory": true,
+        "text": true,
+        "grid_lines": false,
+        "FPS": 16
+    },
+    "map": {
+        "pix_square_size": 35.0,
+        "map_file_path": "../maps/map_10_obstable_600x600px.png",
+        "map_name": "map_10",
+        "flip_map_horizontally": false,
+        "flip_map_vertically": false
+    },
+    "reward": {
+        "collision": -1.0,
+        "collision_mobile": -1.0,
+        "walking": -0.001,
+        "goal_target": 1.0,
+        "towards_goal": 0.001,
+        "repeated_pose": -0.0005,
+        "distance_mobile": -0.01
+    },
+    "agent": {
+        "num_robots": 1,
+        "start_safe_dist": 3,
+        "laser_map_size": 15,
+        "trajectory_length": 100,
+        "num_random_robots": 0,
+        "safe_distance": 2
+    }, 
+    "observation": {
+        "laser_map": true,
+        "relative_position_target": true,
+        "distance_goal_target": 1
+    },
+    "train": {
+        "total_train_timesteps": 1000000,
+        "state_dict_path": "trained_models/PPO_train_map_10_2025-08-01T20_11_10_598419.zip",
+        "vecnorm_path": "vec_normalize/PPO_train_map_10_2025-08-01T20_11_10_598419_vecnormalize.pkl",
+        "learning_rate": 0.00003,
+        "n_steps": 256,
+        "batch_size": 256,
+        "n_epochs": 10,
+        "gamma": 0.995,
+        "clip_range": 0.2,
+        "gae_lambda": 0.95,
+        "verbose": 1,
+        "buffer_size": 200000,
+        "learning_starts": 5000,
+        "exploration_fraction": 0.2,
+        "exploration_final_eps": 0.01,
+        "train_freq": 16,
+        "target_update_interval": 5000,
+        "gradient_steps": 50,
+        "tau": 0.005,
+        "train_freq_ddpg": [256, "step"],
+        "action_noise_sigma": 0.1,
+        "action_noise_theta": 0.15
+    },
+    "infer": {
+        "trained_model_path": "trained_models/PPO_train_map_10_2025-08-01T20_11_10_598419.zip",
+        "number_of_tests": 20480
+    }
+}
